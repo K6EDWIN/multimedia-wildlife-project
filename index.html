@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Save Our Wildlife – A conservation organization raising awareness about endangered wildlife through video storytelling." />
+  <title>Save Our Wildlife</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <span class="logo-mark" aria-hidden="true">🌿</span>
+      <span class="org-name">WildGuard</span>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero" aria-labelledby="main-heading">
+      <h1 id="main-heading" class="hero-title">Save Our Wildlife</h1>
+      <p class="hero-tagline">Every species lost is a story the world will never hear again.</p>
+    </section>
+
+    <section class="video-section" aria-label="Featured video">
+
+      <div class="video-wrapper">
+        <video
+          id="wildlife-video"
+          class="video-player"
+          controls
+          preload="metadata"
+          poster=""
+          aria-label="Wildlife conservation promotional video"
+        >
+          <source src="wildlife.mp4" type="video/mp4" />
+          <p>Your browser doesn't support HTML5 video.
+             <a href="wildlife.mp4">Download the video</a> instead.</p>
+        </video>
+      </div>
+
+      <div class="video-controls" role="group" aria-label="Video controls">
+        <button
+          id="toggle-btn"
+          class="btn-toggle"
+          aria-pressed="false"
+          aria-controls="wildlife-video"
+        >
+          <span class="btn-icon" aria-hidden="true">▶</span>
+          <span class="btn-label">Play Video</span>
+        </button>
+      </div>
+
+      <div class="video-description" aria-label="Video description">
+        <p>
+          From the vast savannahs of Africa to the dense rainforests of the Amazon,
+          wildlife faces unprecedented threats  like habitat loss, climate change, and
+          poaching push countless species toward extinction every year. This film
+          brings you face-to-face with the animals we stand to lose, and the
+          dedicated conservationists working tirelessly to protect them.
+          <strong>Together, we can turn the tide.</strong>
+        </p>
+      </div>
+
+    </section>
+
+    <section class="cta-section" aria-label="Call to action">
+      <h2 class="cta-heading">Take Action Today</h2>
+      <p class="cta-text">Join thousands of supporters protecting wildlife habitats worldwide.</p>
+      <a href="#" class="btn-cta" role="button">Support the Cause</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>2026 WildGuard Conservation. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

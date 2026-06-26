@@ -1,0 +1,196 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --forest:  #1a3a2a;
+  --canopy:  #2d6a4f;
+  --moss:    #52b788;
+  --earth:   #d4a55a;
+  --stone:   #f8f4ef;
+  --shadow:  #0e1f17;
+  --muted:   #6b8c7a;
+  --serif:   'Georgia', serif;
+  --sans:    system-ui, Helvetica, Arial, sans-serif;
+  --r-md: 10px;
+  --r-lg: 20px;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--stone);
+  color: var(--shadow);
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+:focus-visible { outline: 3px solid var(--earth); outline-offset: 3px; }
+
+.site-header {
+  background: var(--forest);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-mark { font-size: 1.5rem; }
+
+.org-name {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--moss);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero {
+  background: var(--forest);
+  color: var(--stone);
+  text-align: center;
+  padding: 6rem 2rem;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--muted);
+  font-style: italic;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.video-section {
+  max-width: 860px;
+  margin: 3.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.video-wrapper {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border-left: 5px solid var(--moss);
+  box-shadow: 0 8px 32px rgba(26,58,42,0.18);
+  background: var(--shadow);
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.video-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-controls { display: flex; justify-content: center; }
+
+.btn-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  background: var(--canopy);
+  color: var(--stone);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.btn-toggle:hover { background: var(--moss); color: var(--shadow); }
+.btn-toggle:active { transform: scale(0.97); }
+.btn-toggle[aria-pressed="true"] { background: var(--shadow); border-color: var(--moss); color: var(--moss); }
+
+.video-description {
+  padding: 1rem 2rem;
+  background: #fff;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(26,58,42,0.1);
+  color: #2c3e30;
+  line-height: 1.8;
+}
+
+.video-description strong { color: var(--canopy); }
+
+.cta-section {
+  background: var(--canopy);
+  color: var(--stone);
+  text-align: center;
+  padding: 3.5rem 2rem;
+}
+
+.cta-heading {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  margin-bottom: 0.5rem;
+}
+
+.cta-text { color: rgba(248,244,239,0.8); margin-bottom: 2rem; }
+
+.btn-cta {
+  display: inline-block;
+  padding: 0.9rem 2.5rem;
+  background: var(--earth);
+  color: var(--shadow);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-radius: var(--r-lg);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-cta:hover { background: #e8b86d; transform: translateY(-2px); }
+
+.site-footer {
+  margin-top: auto;
+  background: var(--shadow);
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 3.5rem 1rem; }
+  .video-section { padding: 0 0.5rem; gap: 1rem; }
+  .video-description { padding: 1rem; }
+  .btn-toggle { width: 100%; justify-content: center; }
+  .cta-section { padding: 2rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+
+@media (prefers-contrast: more) {
+  .video-wrapper { border-left-width: 8px; }
+  .btn-toggle { border-color: currentColor; }
+}
